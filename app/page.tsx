@@ -1,65 +1,105 @@
-import Image from "next/image";
+import { Section } from "@/components/layout/Section";
+import { Container, Heading, Card, Button } from "@/components/ui"; 
+import { Laptop, Rocket, Shield, Send, Sparkles, ArrowRight } from "lucide-react";
+import { sanityFetch } from "@/lib/sanity.client";
+import { servicesQuery } from "@/lib/sanity.queries";
+import FondoParticulas from "@/components/ui/FondoParticulas";
+import Link from "next/link";
 
-export default function Home() {
+interface Service {
+  _id: string;
+  title: string;
+  description: string;
+  tag: string;
+}
+
+export default async function Home() {
+  let services: Service[] = [];
+
+
+  
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="relative min-h-screen bg-slate-950 overflow-hidden">
+      {/* CAPA DINÁMICA: Partículas e Iluminación */}
+      <FondoParticulas />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(59,130,246,0.15),transparent_70%)] pointer-events-none" />
+
+      {/* SECCIÓN HERO: Eliminamos la opacidad con colores vivos */}
+      <Section className="relative z-10 min-h-[90vh] flex items-center justify-center pt-20">
+        <div className="text-center space-y-10 px-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-black text-[10px] uppercase tracking-[0.4em] mx-auto animate-fade-in">
+            <Sparkles className="w-3.5 h-3.5" /> Estándar de Ingeniería Veritus
+          </div>
+
+          <Heading level={1} className="text-6xl md:text-8xl font-black tracking-tighter text-white leading-[0.9]">
+            Diseño que <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-blue-600 italic">vende más.</span>
+          </Heading>
+          
+          <p className="text-slate-200 max-w-2xl mx-auto text-lg md:text-xl font-medium leading-relaxed opacity-90">
+            Arquitectura de componentes de alto rendimiento. Construimos ecosistemas digitales que 
+            <span className="text-white font-bold"> aceleran tu conversión</span> en tiempo récord.
           </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Button 
+              className="bg-blue-600 hover:bg-blue-500 text-white px-10 py-7 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-blue-600/20 transition-all active:scale-95"
+            >
+              Iniciar Proyecto <Send size={18} className="ml-2" />
+            </Button>
+            <Link href="/metodologia">
+                <Button 
+                variant="outline" 
+                className="border-white/10 text-white hover:bg-white/5 px-10 py-7 rounded-full text-[11px] font-black uppercase tracking-[0.2em]"
+                >
+                Ver Metodología
+                </Button>
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </Section>
+
+      {/* SECCIÓN DE TARJETAS: Contraste mejorado */}
+      <Container className="relative z-10 pb-32">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {services?.length > 0 ? (
+            services.map((service, index) => (
+              <Card 
+                key={service._id}
+                icon={<Laptop size={24} className="text-blue-400" />} 
+                title={service.title}
+                description={service.description}
+                delay={0.1 * (index + 1)}
+                className="bg-slate-900/50 border-white/5 hover:border-blue-500/50 backdrop-blur-sm"
+              />
+            ))
+          ) : (
+            <>
+              <Card 
+                icon={<Laptop size={24} className="text-blue-400" />} 
+                title="Web Design"
+                description="Interfaces exclusivas. Cero plantillas, 100% ADN de tu marca para destacar en el mercado."
+                delay={0.1}
+                className="bg-slate-900/50 border-white/5 hover:border-blue-400/50 backdrop-blur-sm p-10 rounded-[2.5rem]"
+              />
+              <Card 
+                icon={<Rocket size={24} className="text-indigo-400" />} 
+                title="Performance"
+                description="Sitios optimizados para cargar en menos de 1 segundo. El SEO ama nuestra velocidad."
+                delay={0.2}
+                className="bg-slate-900/50 border-white/5 hover:border-indigo-400/50 backdrop-blur-sm p-10 rounded-[2.5rem]"
+              />
+              <Card 
+                icon={<Shield size={24} className="text-emerald-400" />} 
+                title="Secure Code"
+                description="Infraestructura robusta con Next.js 15 y Vercel Edge. Seguridad de grado industrial."
+                delay={0.3}
+                className="bg-slate-900/50 border-white/5 hover:border-emerald-400/50 backdrop-blur-sm p-10 rounded-[2.5rem]"
+              />
+            </>
+          )}
         </div>
-      </main>
-    </div>
+      </Container>
+    </main>
   );
 }
