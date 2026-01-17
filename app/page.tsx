@@ -1,9 +1,11 @@
+"use client";
+
 import { Section } from "@/components/layout/Section";
 import { Container, Heading, Card, Button } from "@/components/ui"; 
 import { Laptop, Rocket, Shield, Send, Sparkles, ArrowRight } from "lucide-react";
 import { sanityFetch } from "@/lib/sanity.client";
 import { servicesQuery } from "@/lib/sanity.queries";
-import FondoParticulas from "@/components/ui/FondoParticulas";
+
 import Link from "next/link";
 
 interface Service {
@@ -16,15 +18,12 @@ interface Service {
 export default async function Home() {
   let services: Service[] = [];
 
-
-  
   return (
     <main className="relative min-h-screen bg-slate-950 overflow-hidden">
-      {/* CAPA DINÁMICA: Partículas e Iluminación */}
-      <FondoParticulas />
+      {/* CAPA DE ILUMINACIÓN / GRADIENTE */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(59,130,246,0.15),transparent_70%)] pointer-events-none" />
 
-      {/* SECCIÓN HERO: Eliminamos la opacidad con colores vivos */}
+      {/* SECCIÓN HERO */}
       <Section className="relative z-10 min-h-[90vh] flex items-center justify-center pt-20">
         <div className="text-center space-y-10 px-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-black text-[10px] uppercase tracking-[0.4em] mx-auto animate-fade-in">
@@ -48,18 +47,18 @@ export default async function Home() {
               Iniciar Proyecto <Send size={18} className="ml-2" />
             </Button>
             <Link href="/metodologia">
-                <Button 
+              <Button 
                 variant="outline" 
                 className="border-white/10 text-white hover:bg-white/5 px-10 py-7 rounded-full text-[11px] font-black uppercase tracking-[0.2em]"
-                >
+              >
                 Ver Metodología
-                </Button>
+              </Button>
             </Link>
           </div>
         </div>
       </Section>
 
-      {/* SECCIÓN DE TARJETAS: Contraste mejorado */}
+      {/* SECCIÓN DE TARJETAS */}
       <Container className="relative z-10 pb-32">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {services?.length > 0 ? (
@@ -70,7 +69,7 @@ export default async function Home() {
                 title={service.title}
                 description={service.description}
                 delay={0.1 * (index + 1)}
-                className="bg-slate-900/50 border-white/5 hover:border-blue-500/50 backdrop-blur-sm"
+                className="bg-slate-900/50 border-white/5 hover:border-blue-500/50 backdrop-blur-sm p-10 rounded-[2.5rem]"
               />
             ))
           ) : (
